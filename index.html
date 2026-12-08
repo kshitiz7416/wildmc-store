@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101510">
+  <title>WILDMC Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">W</span><span>WILD<span class="green">MC</span><small>OFFICIAL STORE</small></span></a>
+    <nav><a href="#ranks">Ranks</a><a href="#coins">Coins</a><button id="admin-open" class="nav-button">Admin</button></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">WILDMC NETWORK • SURVIVE. BUILD. DOMINATE.</div>
+      <h1>UPGRADE YOUR<br><span class="green">WILD</span> EXPERIENCE.</h1>
+      <p>Choose your rank or add coins to your in-game balance. Every rank includes its matching kit.</p>
+      <a class="primary-link" href="#ranks">EXPLORE STORE <span>↘</span></a>
+      <div class="hero-foot"><span>● JAVA & BEDROCK</span><span>● MANUAL DELIVERY</span><span>● UPI PAYMENTS</span></div>
+    </section>
+
+    <section class="section" id="ranks">
+      <div class="section-heading"><div><div class="eyebrow">PERKS THAT SET YOU APART</div><h2>PLAYER RANKS</h2></div><span class="section-note">30 DAYS • KIT INCLUDED</span></div>
+      <div id="rank-products" class="product-grid"><div class="loading">Loading ranks…</div></div>
+    </section>
+
+    <section class="section" id="coins">
+      <div class="section-heading"><div><div class="eyebrow">BUILD YOUR FORTUNE</div><h2>COIN PACKAGES</h2></div><span class="section-note">IN-GAME CURRENCY</span></div>
+      <div id="coin-products" class="product-grid"><div class="loading">Loading coin packages…</div></div>
+    </section>
+
+    <section class="notice"><strong>HOW IT WORKS</strong><p>Choose a product, enter your Minecraft username, pay using the UPI QR code, and submit your payment reference. Staff will verify the payment and deliver your purchase manually.</p></section>
+  </main>
+
+  <footer><span>© <span id="year"></span> WILDMC STORE</span><span>Play fair. Play wild.</span></footer>
+
+  <dialog id="checkout-dialog" class="dialog">
+    <form id="checkout-form">
+      <button type="button" class="close" data-close="checkout-dialog">×</button>
+      <div class="eyebrow">SECURE CHECKOUT</div><h2 id="checkout-title">Your purchase</h2>
+      <p id="checkout-price" class="checkout-price"></p>
+      <label>Minecraft username<input id="minecraft-username" required minlength="3" maxlength="32" placeholder="Your exact in-game username" autocomplete="off"></label>
+      <div class="payment-box">
+        <div><strong>Pay using UPI</strong><p>Scan this QR code with your UPI app.</p></div>
+        <img id="upi-qr" src="https://rtxmajxfapfewqhjhbug.supabase.co/storage/v1/object/public/store-assets/wildmc-upi-qr.png" alt="WILDMC UPI payment QR">
+        <div class="upi-line"><code>9827529540@fam</code><button type="button" id="copy-upi" class="small-button">Copy UPI ID</button></div>
+      </div>
+      <label>UPI transaction reference / UTR<input id="payment-reference" required minlength="4" maxlength="100" placeholder="Enter payment reference"></label>
+      <p class="fine-print">Submitting an order does not confirm payment. Staff will verify your transaction before delivery. Do not submit an order until you have paid.</p>
+      <button class="primary-button" id="submit-order" type="submit">I HAVE PAID — SUBMIT ORDER</button>
+      <div id="checkout-message" class="message" aria-live="polite"></div>
+    </form>
+  </dialog>
+
+  <dialog id="result-dialog" class="dialog compact">
+    <button type="button" class="close" data-close="result-dialog">×</button>
+    <div class="eyebrow">ORDER SUBMITTED</div><h2>Thanks for shopping!</h2>
+    <p>Your order has been recorded as submitted. Keep this order number for reference.</p>
+    <div id="order-result" class="order-result"></div>
+    <p class="fine-print">Your purchase is not delivered until staff verifies payment and completes delivery.</p>
+    <button class="primary-button" data-close="result-dialog">DONE</button>
+  </dialog>
+
+  <dialog id="admin-dialog" class="dialog admin-dialog">
+    <button type="button" class="close" data-close="admin-dialog">×</button>
+    <div class="eyebrow">WILDMC STAFF</div><h2>ORDER MANAGEMENT</h2>
+    <div id="admin-login">
+      <form id="login-form">
+        <label>Admin email<input id="admin-email" type="email" required autocomplete="username"></label>
+        <label>Password<input id="admin-password" type="password" required autocomplete="current-password"></label>
+        <button class="primary-button" type="submit">SIGN IN</button>
+      </form>
+    </div>
+    <div id="admin-panel" hidden>
+      <div class="admin-toolbar"><span id="admin-who"></span><button id="admin-refresh" class="small-button">Refresh orders</button><button id="admin-logout" class="small-button">Sign out</button></div>
+      <div id="admin-orders"><div class="loading">Loading orders…</div></div>
+    </div>
+    <div id="admin-message" class="message" aria-live="polite"></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
