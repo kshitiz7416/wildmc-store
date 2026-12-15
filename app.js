@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id);
 let products=[],selectedProduct=null;
 const category=document.body.dataset.category||"all";
 const PRODUCT_IMAGES={
-WildKing:"https://media.discordapp.net/attachments/1571116699934269530/1571117828709285978/WILDKING_Kit__Ultimate_Minecraft_Rank.png?ex=6b226f80&is=6b211e00&hm=4f455aa6a0be78a62206732d75d2dd819e305723f4ff331599e08a3273b942dd&format=webp&quality=lossless&width=413&height=233",
+WildKing:"https://lh3.google.com/gg/AATV_T6glah3DUmdTbc6woWxB1FauLyh4GxxTBu--K__SX1Vxc8kAk0HvvwakcYkfN_eEG0-Dvt_aE-0TtqOQGgsSzV3Euf_jEkcQHA7TCnSmiQpx-Pbx6zgjVM89VAkPBMFlbVNq5yqDEpefNOMr5PdFCLwLrnT4FQ8xBRSDF0E5hblyoH4uUXxsP_YePJnf_hjr3LU9PXoOQx4wGxEp8zwsF4u-rPmRlaU3VdwikTL2hFgTXwTyrPYvumEpNxahcStVVYbX_E5Bo8a3I-UDdulJoBmFtgpkoZpQtRQVLCLuBhzpHiDGIz7gjWfIk7-oablm08fYJoWAtWnIKL1MvJGM9bu=s1344-rw",
 WildLegend:"https://media.discordapp.net/attachments/1571116699934269530/1571117686329712660/WildLegend_Kit__The_Legendary_WildMC_Experience_1.png?ex=6b226f5e&is=6b211dde&hm=2b3e4b4968bfb234dad2f2a1ff50da6702ce0cd6ccfb816ad7b601427b785927&format=webp&quality=lossless&width=413&height=233",
 Elite:"https://media.discordapp.net/attachments/1571116699934269530/1571117551029723206/WildMC_Elite_Kit_Banner.png?ex=6b226f3e&is=6b211dbe&hm=7de90218653315d8f4b6ec398025e2e951a7ecd0db89a6c3e95e93ef47154067&format=webp&quality=lossless&width=413&height=233"};
 if($("year"))$("year").textContent=new Date().getFullYear();
