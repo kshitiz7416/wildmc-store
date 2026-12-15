@@ -27,7 +27,7 @@ function productDescription(p) {
     };
     return descriptions[p.name] || p.description || "30-day rank";
   }
-  return p.description || "In-game coin package";
+  if (p.category === "keys") return p.description || "Use this key to unlock crate rewards in-game.";\n  return p.description || "In-game coin package";
 }
 function productCard(p) {
   return `<article class="product-card">
