@@ -45,8 +45,10 @@ async function loadProducts() {
     return;
   }
   const ranks = data.filter(p => p.category === "rank");
+  const keys = data.filter(p => p.category === "keys");
   const coins = data.filter(p => p.category === "coins");
   $("rank-products").innerHTML = ranks.length ? ranks.map(productCard).join("") : `<div class="loading">No ranks are available right now.</div>`;
+  $("key-products").innerHTML = keys.length ? keys.map(productCard).join("") : `<div class="loading">Crate keys are coming soon.</div>`;
   $("coin-products").innerHTML = coins.length ? coins.map(productCard).join("") : `<div class="loading">No coin packages are available right now.</div>`;
 }
 function openCheckout(product) {
