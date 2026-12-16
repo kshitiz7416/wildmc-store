@@ -37,7 +37,7 @@ async function loadCurrentProfile(user){
   return currentProfile;
 }
 function statusText(value){return ({submitted:"Submitted — awaiting payment review",verified:"Payment verified",rejected:"Payment rejected",pending:"Awaiting delivery",delivered:"Delivered"})[String(value||"").toLowerCase()]||String(value||"Pending").replace(/_/g," ")}
-function checkout(p){if(!currentUser||!currentProfile){window.location.href="account.html?return=store";return}selectedProduct=p;$("checkout-title").textContent=p.name;$("checkout-price").textContent=money(p.price);$("checkout-form").reset();msg("checkout-message","");$("checkout-dialog").showModal()}
+function checkout(p){if(!currentUser||!currentProfile){window.location.href="account.html?return=store";return}selectedProduct=p;$("minecraft-username").value=currentProfile.minecraft_username;$("minecraft-username").readOnly=true;$("checkout-title").textContent=p.name;$("checkout-price").textContent=money(p.price);$("checkout-form").reset();msg("checkout-message","");$("checkout-dialog").showModal()}
 document.addEventListener("click",e=>{if(e.target.closest("#track-order-open"))$("track-order-dialog").showModal();const buy=e.target.closest("[data-buy]");if(buy){const p=products.find(x=>x.id===buy.dataset.buy);if(p)checkout(p)}const close=e.target.closest("[data-close]");if(close)$(close.dataset.close).close()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy-text]");if(!b)return;const value=b.dataset.copyText;try{await navigator.clipboard.writeText(value);const previous=b.textContent;b.textContent="COPIED";setTimeout(()=>b.textContent=previous,1600)}catch{b.textContent=value}});
 if($("copy-upi"))$("copy-upi").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(UPI_ID);$("copy-upi").textContent="COPIED"}catch{$("copy-upi").textContent=UPI_ID}});
@@ -95,4 +95,5 @@ if($("account-view")){
   db.auth.getUser().then(async({data})=>{if(data.user){await refreshAccountPage()}});
 }
 
+db.auth.getSession().then(async({data})=>{if(data.session){try{await loadCurrentProfile(data.session.user)}catch(e){console.error("Player profile load failed",e)}}});
 loadProducts();
