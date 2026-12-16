@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090e0b">
+  <title>My Account | WILDMC Store</title>
+  <meta name="description" content="Create your WILDMC Store account, manage your player details and track your orders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-category="account">
+  <div class="announcement"><span class="live-dot"></span> WILDMC STORE <span class="announcement-sep">/</span> PLAYER ACCOUNT</div>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">W</span><span class="brand-name">WILD<span>MC</span><small>OFFICIAL STORE</small></span></a>
+    <nav><a href="index.html">HOME</a><a href="ranks.html">RANKS</a><a href="coins.html">COINS</a><a href="keys.html">KEYS</a><a href="https://discord.gg/HB4fGHnS5T" target="_blank" rel="noopener">DISCORD ↗</a></nav>
+  </header>
+  <main id="account-view">
+    <section class="category-hero account-hero"><a class="back-link" href="index.html">← BACK TO STORE</a><div class="eyebrow">WILDMC PLAYER PORTAL</div><h1>MY ACCOUNT</h1><p>Sign in to view your orders, track delivery and manage your player details.</p></section>
+    <section class="section account-section">
+      <div id="account-auth" class="account-auth">
+        <div id="login-panel" class="account-panel">
+          <div class="eyebrow">WELCOME BACK</div><h2>PLAYER <span>LOGIN</span></h2><p class="account-help">Sign in with the email address linked to your WILDMC account.</p>
+          <form id="login-form-account">
+            <label>EMAIL ADDRESS<input id="login-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label>PASSWORD<input id="login-password" type="password" autocomplete="current-password" required minlength="6" placeholder="Your password"></label>
+            <button id="login-submit" class="primary-button" type="submit">LOGIN</button>
+          </form>
+          <button id="forgot-password" class="account-text-button" type="button">Forgot password?</button>
+          <div class="account-switch">New to WILDMC? <button id="show-register" type="button">Create an account</button></div>
+        </div>
+        <div id="register-panel" class="account-panel" hidden>
+          <div class="eyebrow">JOIN THE COMMUNITY</div><h2>CREATE <span>ACCOUNT</span></h2><p class="account-help">Use your real email address so you can verify your account and receive order updates.</p>
+          <form id="register-form">
+            <label>MINECRAFT USERNAME<input id="register-username" type="text" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="Your in-game username"></label>
+            <label>EMAIL ADDRESS<input id="register-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label>PASSWORD<input id="register-password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"></label>
+            <button id="register-submit" class="primary-button" type="submit">CREATE ACCOUNT</button>
+          </form>
+          <div class="account-switch">Already registered? <button id="show-login" type="button">Login</button></div>
+        </div>
+        <p id="account-message" class="message account-message" aria-live="polite"></p>
+      </div>
+      <div id="account-dashboard" class="account-dashboard" hidden>
+        <div class="account-welcome"><div><div class="eyebrow">PLAYER DASHBOARD</div><h2>WELCOME TO <span>WILDMC</span></h2></div><button id="account-logout" class="small-button" type="button">LOG OUT</button></div>
+        <div class="account-profile"><div><small>EMAIL ADDRESS</small><strong id="account-email"></strong></div><div><small>MINECRAFT USERNAME</small><strong id="account-username"></strong></div></div>
+        <div class="account-orders-heading"><div><div class="eyebrow">PURCHASE HISTORY</div><h2>MY <span>ORDERS</span></h2></div><button id="orders-refresh" class="small-button" type="button">REFRESH</button></div>
+        <div id="player-orders"><div class="loading">Loading your orders…</div></div>
+        <p id="account-message" class="message account-message" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="index.html"><span class="brand-mark">W</span><span class="brand-name">WILD<span>MC</span><small>OFFICIAL STORE</small></span></a><div class="footer-copy">© <span id="year"></span> WILDMC. ALL RIGHTS RESERVED.<small>PLAY FAIR. SURVIVE WILD.</small></div><a class="back-top" href="index.html">BACK TO STORE ↗</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
