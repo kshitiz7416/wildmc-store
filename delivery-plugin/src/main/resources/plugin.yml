@@ -1,0 +1,6 @@
+name: WildMCStoreDelivery
+version: 1.0.0
+main: fun.wildmc.delivery.WildMCStoreDelivery
+api-version: '1.21'
+description: Delivers verified WILDMC store orders when players are online
+author: WILDMC
