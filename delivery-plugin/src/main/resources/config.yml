@@ -1,0 +1,25 @@
+# Install this same plugin JAR on both servers, but use a different server-id and token.
+# Keep server-token private. Never paste it into a public repository or share it in screenshots.
+server-id: "lifesteal"
+api-url: "https://rtxmajxfapfewqhjhbug.supabase.co/functions/v1/wildmc-delivery"
+server-token: "PASTE_THE_LIFESTEAL_TOKEN_HERE"
+poll-interval-seconds: 15
+
+# Commands are run by console after the target player is online.
+# Add the exact product name as the key. Supports {player}, {product}, and {quantity}.
+# These are deliberately blank until you confirm the command syntax used by your installed plugins.
+delivery-commands:
+  rank:
+    "Elite": []
+    "WildLord": []
+    "WildLegend": []
+    "WildKing": []
+    "WildApex": []
+  hearts:
+    "1 Heart": []
+    "5 Hearts": []
+    "10 Hearts": []
+    "25 Hearts": []
+    "50 Hearts": []
+    "100 Hearts": []
+  coins: {}
